@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.upohar.khata'
+    compileSdk 34
+    buildToolsVersion "34.0.0"
+    defaultConfig {
+        applicationId "com.upohar.khata"
+        minSdk 24
+        targetSdk 34
+        versionCode 6
+        versionName "2.4"
+    }
+    // Official builds are signed with the project's fixed key (keystore/upohar-debug.keystore, NOT in the public repo) so every
+    // version installs over the previous one. Other builders: put your own keystore there, point UPOHAR_KEYSTORE at one,
+    // or build without it (the SDK's default debug key is used; such an APK cannot update the official app in place).
+    signingConfigs {
+        debug {
+            def ks = file(System.getenv('UPOHAR_KEYSTORE') ?: '../keystore/upohar-debug.keystore')
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv('UPOHAR_KEYSTORE_PASS') ?: 'android'
+                keyAlias System.getenv('UPOHAR_KEY_ALIAS') ?: 'androiddebugkey'
+                keyPassword System.getenv('UPOHAR_KEY_PASS') ?: 'android'
+            }
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies { implementation 'androidx.core:core:1.12.0' }

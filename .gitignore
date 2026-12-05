@@ -1,0 +1,33 @@
+# build outputs
+app/android/app/build/
+app/android/build/
+app/desktop/dist/
+out/
+*.apk
+*.aab
+*.AppImage
+*.deb
+*.dmg
+*.exe
+*.zip
+!app/android/gradle/wrapper/gradle-wrapper.jar
+webapp_build/
+desktop_builds*/
+app/android/app/src/main/assets/web/
+app/test/out/
+# dependencies / tool caches
+node_modules/
+.gradle/
+.idea/
+*.iml
+__pycache__/
+*.pyc
+.DS_Store
+# secrets — never commit signing keys or machine paths
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore/
+local.properties
+.env

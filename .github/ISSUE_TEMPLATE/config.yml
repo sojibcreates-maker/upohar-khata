@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ইমেইল / Email the developer
+    url: mailto:sojib.hossain.career@gmail.com
+    about: ব্যক্তিগত প্রশ্ন বা মতামত · Private questions or feedback
+  - name: ডাউনলোড / Download the latest version
+    url: https://github.com/sojibcreates-maker/upohar-khata/releases/latest
+    about: Android APK, Windows, macOS, Linux
