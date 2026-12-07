@@ -1,0 +1,133 @@
+{
+  "name": "upohar-khata",
+  "productName": "উপহার খাতা",
+  "version": "2.5.0",
+  "description": "Upohar Khata — offline gift & contribution ledger (উপহার ও চাঁদার হিসাব)",
+  "author": {
+    "name": "Md Sojib Hossain",
+    "email": "sojib.hossain.career@gmail.com"
+  },
+  "homepage": "https://github.com/sojibcreates-maker/upohar-khata",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "bash build.sh"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.upohar.khata",
+    "productName": "উপহার খাতা",
+    "executableName": "UpoharKhata",
+    "copyright": "© 2026 Md Sojib Hossain",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "icon.png",
+      "web/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "bn",
+      "en-US",
+      "ar"
+    ],
+    "publish": null,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "UpoharKhata-2.5-Windows-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "UpoharKhata-2.5-Windows-x64.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "UpoharKhata-2.5-Windows-x64-Setup.exe",
+      "shortcutName": "উপহার খাতা"
+    },
+    "linux": {
+      "icon": "build/icons",
+      "category": "Office",
+      "synopsis": "Offline gift ledger",
+      "executableName": "upoharkhata",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "UpoharKhata-2.5-Linux-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "উপহার খাতা",
+          "GenericName": "Upohar Khata",
+          "StartupWMClass": "upoharkhata"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "deb": {
+      "packageName": "upoharkhata",
+      "maintainer": "Sojib <sojib.hossain.career@gmail.com>"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.finance",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "UpoharKhata-2.5-macOS-${arch}.${ext}"
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
+    }
+  },
+  "desktopName": "upoharkhata.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sojibcreates-maker/upohar-khata.git"
+  }
+}

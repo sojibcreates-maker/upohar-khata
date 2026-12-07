@@ -1,0 +1,29 @@
+{
+  "name": "upohar-khata",
+  "description": "উপহার খাতা – বিয়ের উপহার ও চাঁদার হিসাব | Upohar Khata: free offline wedding gift & contribution money tracker (Bangla/English/Arabic) for Android, Windows, macOS, Linux & web. PDF reports, thank-you cards, voice entry. Data stays on your device.",
+  "homepage": "https://sojibcreates-maker.github.io/upohar-khata/",
+  "topics": [
+    "wedding",
+    "gift-tracker",
+    "bangla",
+    "bangladesh",
+    "expense-tracker",
+    "android",
+    "electron",
+    "pwa",
+    "offline",
+    "bengali",
+    "upohar-khata",
+    "chanda",
+    "wedding-gift",
+    "money-tracker",
+    "ledger",
+    "offline-first",
+    "bangla-app",
+    "wedding-planner"
+  ],
+  "has_issues": true,
+  "has_wiki": false,
+  "has_projects": false,
+  "license": "MIT"
+}

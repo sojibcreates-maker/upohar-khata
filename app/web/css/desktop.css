@@ -1,0 +1,58 @@
+/* উপহার খাতা — desktop / wide-browser layout (v2.3). Only for the desktop app and the web app (html.pf-desktop / html.pf-web,
+   set by js/platform.js); the Android WebView (html.pf-android) never gets these rules.
+   < 900 px: the phone layout, unchanged.  >= 900 px: wider centred column (560 px) + side rail.  >= 1180 px: full sidebar with labels.
+   The column stays centred on every screen, so everything app.css centres at 50% still lines up. */
+
+/* hidden features on platforms that lack them (platform.js sets the classes) */
+html.pf-nocontacts [data-act=pickContact]{display:none!important}
+html.pf-novoice #vMic,html.pf-novoice .vwave,html.pf-novoice #aiMic{display:none!important}
+html.pf-novoice #vStatus.pf-note{font-size:13.5px;line-height:1.5;color:var(--ink2);background:var(--blush2);border-radius:14px;padding:10px 12px;margin:0 0 12px!important}
+
+/* mouse & keyboard niceties everywhere off-Android */
+html.pf-desktop ::-webkit-scrollbar,html.pf-web ::-webkit-scrollbar{width:10px;height:10px}
+html.pf-desktop ::-webkit-scrollbar-thumb,html.pf-web ::-webkit-scrollbar-thumb{background:rgba(176,99,109,.28);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+html.pf-desktop ::-webkit-scrollbar-track,html.pf-web ::-webkit-scrollbar-track{background:transparent}
+html.pf-desktop button:focus-visible,html.pf-web button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+@media (min-width:900px){
+  html.pf-desktop,html.pf-web{--col:560px;--nav-h:0px}
+  html.pf-desktop body,html.pf-web body{background:radial-gradient(1200px 700px at 10% -10%,#F7E4E6 0%,transparent 60%),radial-gradient(900px 600px at 110% 110%,#F3E6E8 0%,transparent 55%),#F6EFF0;background-attachment:fixed}
+  html.pf-desktop[data-theme=dark] body,html.pf-web[data-theme=dark] body{background:radial-gradient(1200px 700px at 10% -10%,#2A1E21 0%,transparent 60%),#100C0E;background-attachment:fixed}
+  html.pf-desktop #app,html.pf-web #app{max-width:var(--col);box-shadow:0 0 0 1px rgba(201,123,132,.08),0 30px 80px -30px rgba(120,70,76,.25)}
+  html.pf-desktop .view,html.pf-web .view{padding:26px 28px 48px}
+  html.pf-desktop .chips,html.pf-web .chips{margin-inline:-28px;padding-inline:28px}
+
+  /* fixed bars and sheets follow the wider column */
+  html.pf-desktop .ai-bar,html.pf-web .ai-bar,html.pf-desktop .ai-top,html.pf-web .ai-top{max-width:var(--col)}
+  html.pf-desktop .snack,html.pf-web .snack{max-width:calc(var(--col) - 32px);bottom:30px}
+  html.pf-desktop .toast,html.pf-web .toast{bottom:40px}
+  html.pf-desktop .ai-fab,html.pf-web .ai-fab{bottom:28px;inset-inline-end:calc(50vw - var(--col) / 2 + 20px)}
+  /* sheets become centred dialogs */
+  html.pf-desktop .scrim,html.pf-web .scrim{align-items:center;padding:24px}
+  html.pf-desktop .sheet,html.pf-web .sheet{max-width:520px;border-radius:28px;max-height:86vh;animation:dlgIn .24s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(40,20,24,.35)}
+  html.pf-desktop .sheet .grab,html.pf-web .sheet .grab{display:none}
+  @keyframes dlgIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+
+  /* bottom pill -> side rail, left of the column (right in Arabic) */
+  html.pf-desktop .nav,html.pf-web .nav{left:auto;right:auto;inset-inline-end:calc(50% + var(--col) / 2 + 20px);top:50%;bottom:auto;transform:translateY(-50%);width:92px;max-width:none;height:auto;
+    flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:14px 8px;border-radius:30px}
+  html.pf-desktop .nav button,html.pf-web .nav button{width:auto;padding:10px 4px;border-radius:18px;transition:background .2s,color .2s}
+  html.pf-desktop .nav button:hover,html.pf-web .nav button:hover{background:var(--blush2);color:var(--rose-d)}
+  html.pf-desktop .nav button.on,html.pf-web .nav button.on{background:var(--blush);color:var(--rose-d)}
+  html.pf-desktop .nav .plus,html.pf-web .nav .plus{order:-1;width:58px;height:58px;margin:0 auto 10px;border:0;padding:0;border-radius:50%}
+  html.pf-desktop .nav .plus:hover,html.pf-web .nav .plus:hover{background:linear-gradient(135deg,#E3A3AA,#B0636D);color:#fff}
+  html.pf-desktop[data-theme=dark] .nav button.on,html.pf-web[data-theme=dark] .nav button.on{background:#3A2A2E}
+}
+
+@media (min-width:1180px){
+  html.pf-desktop .nav,html.pf-web .nav{width:228px;padding:22px 14px;gap:4px;border-radius:30px}
+  html.pf-desktop .nav::before,html.pf-web .nav::before{order:-2;content:"উপহার খাতা";display:block;font-size:21px;font-weight:700;color:var(--rose-d);padding:2px 10px 16px;letter-spacing:-.2px}
+  html.pf-desktop[lang=en] .nav::before,html.pf-web[lang=en] .nav::before{content:"Upohar Khata"}
+  html.pf-desktop[lang=ar] .nav::before,html.pf-web[lang=ar] .nav::before{content:"دفتر الهدايا"}
+  html.pf-desktop .nav button,html.pf-web .nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px}
+  html.pf-desktop[lang=bn] .nav button,html.pf-web[lang=bn] .nav button{font-size:16px}
+  html.pf-desktop .nav .plus,html.pf-web .nav .plus{width:auto;height:52px;border-radius:18px;margin:0 0 14px;padding:0 18px;display:flex;gap:10px;justify-content:center;font-weight:600;font-size:15px}
+  html.pf-desktop .nav .plus::after,html.pf-web .nav .plus::after{content:"নতুন এন্ট্রি"}
+  html.pf-desktop[lang=en] .nav .plus::after,html.pf-web[lang=en] .nav .plus::after{content:"New entry"}
+  html.pf-desktop[lang=ar] .nav .plus::after,html.pf-web[lang=ar] .nav .plus::after{content:"إدخال جديد"}
+}
